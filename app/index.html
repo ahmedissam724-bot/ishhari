@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>إشهاري</title>
+<meta name="claude:search" content="Arabic video ad maker for small shops. The shop owner adds product photos, prices and a phone number, picks one of three styles and a colour, and saves a vertical or square MP4 with Arabic narration and sound effects but no music. Everything runs on the device. A live phone-shaped preview sits beside the form, on a yellow price-card look. Also called a product video or reel maker.">
+<meta name="description" content="صور منتجاتك وأسعارها تصير فيديو إشهاريًا بالعربية، بلا موسيقى، داخل جهازك.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffcc00"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="shakl.css"></head><body>
+<header><h1>إشهاري</h1><p>صور منتجاتك وأسعارها تصير فيديو جاهزًا للنشر.</p><div class="pj"><select id="pj" aria-label="مشاريعي"></select><button id="pnew">مشروع جديد</button><button id="pdel" class="q">حذف</button></div></header>
+<main>
+<section id="view" aria-label="المعاينة"><div class="ph"><canvas id="cv" role="img" aria-label="معاينة الفيديو"></canvas><button id="big" aria-label="تشغيل الفيديو"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button></div>
+<div class="ctl"><button id="play" aria-label="تشغيل أو إيقاف"></button><input type="range" id="seek" min="0" max="1000" value="0" aria-label="موضع الفيديو" dir="ltr"><span id="tm" dir="ltr"></span></div>
+<button id="save" class="go">احفظ الفيديو</button><div id="pr" hidden><progress id="pb" max="1" value="0"></progress><button id="stop">إلغاء</button></div><p id="st" role="status"></p><p id="fr"></p></section>
+<form id="f" autocomplete="off">
+<fieldset><legend>المحل</legend><div class="g2"><label>النشاط<select id="ns"></select></label><label>اسم المحل<input id="shop" maxlength="40"></label><label>الهاتف<input id="tel" type="tel" dir="ltr" maxlength="20" placeholder="0550 00 00 00"></label><label>العنوان<input id="addr" maxlength="60" placeholder="مثلا: سيدي عيسى، قرب السوق"></label></div></fieldset>
+<fieldset><legend>الصور والأسعار</legend><ol id="items"></ol><label class="drop" id="drop">أضف صورًا، حتى ست<input type="file" id="file" accept="image/*" multiple></label></fieldset>
+<fieldset><legend>الجملة الأولى</legend><p>هي التي توقف المشاهد. اختر واحدة أو اكتب جملتك.</p><div id="hooks" class="chips"></div><input id="hook" maxlength="120" aria-label="الجملة الأولى"></fieldset>
+<fieldset><legend>العرض والختام</legend><div class="g2"><label>عرض خاص، إن وجد<input id="offer" maxlength="60" placeholder="مثلا: التوصيل مجاني هذا الأسبوع"></label><label>آخر جملة<input id="cta" maxlength="80"></label></div></fieldset>
+<fieldset><legend>الشكل</legend><div id="styles" class="seg"></div><div id="cols" class="cols"></div><div id="fmts" class="seg"></div></fieldset>
+<fieldset><legend>الصوت</legend><div id="vm" class="seg"></div>
+<div id="v-qira"><div class="g2"><label>القارئ<select id="voice"></select></label><label><span>السرعة <output id="spo"></output></span><input type="range" id="speed" min="0.8" max="1.25" step="0.05"></label></div><button type="button" id="gen" class="dk">جهّز الصوت</button><p>أصوات اصطناعية، وليست لأشخاص حقيقيين. ينزل المحرك مرة واحدة، نحو 57 ميغا.</p></div>
+<div id="v-mic"><p>سجّل كل جملة وحدها، أو اختر ملفًا صوتيًا. صوتك يصل إلى الناس أكثر من أي آلة.</p></div>
+<ol id="says"></ol><label>قوة المؤثرات<input type="range" id="fx" min="0" max="1.2" step="0.1"></label></fieldset>
+<fieldset id="taf"><legend>النسخة الكاملة</legend><p id="tafs"></p><div id="tafb"><label>رمز التفعيل<input id="ramz" dir="ltr" spellcheck="false"></label><button type="button" id="tgo" class="dk">فعّل</button></div></fieldset>
+<fieldset><legend>نص المنشور</legend><textarea id="post" rows="8" readonly aria-label="نص المنشور"></textarea><button type="button" id="cp" class="dk">انسخ النص</button></fieldset>
+</form></main><canvas id="mini" role="button" aria-label="ارجع إلى المعاينة" hidden></canvas>
+<footer><p>صورك وصوتك لا تغادر جهازك. انشر صورًا تملكها فقط، واذكر سعرًا صحيحًا، وعند الإشهار لغيرك اكتب «إشهار».</p><p>طوّره أحمد، <a href="https://www.youtube.com/@Ahmed.tatwir">قناة أحمد للتطوير</a>. المحركات: راوي (tiny-voca-arabic، Apache-2.0)، libtashkeel (MIT)، ONNX Runtime (MIT)، <a href="https://mediabunny.dev">Mediabunny</a> (MPL-2.0)، ومرمّز الصوت من FFmpeg (LGPL-2.1). الخطوط: Alexandria وLalezar (OFL).</p></footer>
+<script type="module" src="app.js"></script></body></html>
