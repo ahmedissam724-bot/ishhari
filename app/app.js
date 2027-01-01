@@ -1,5 +1,5 @@
 import {ANSHITA,ALWAN,ANMAT,strip,rakm,bina,kalam,fahs,manshour} from './qalib.js';
-import {draw,opts} from './rasm.js';import {fahs as ramzOk,load as ramzLoad,save as ramzSave} from './tafiil.js';import {qira,decode,mix} from './sawt.js';import {all,put,del} from './mahfuz.js';
+import {draw,opts} from './rasm.js';import {dakhil,shareet} from './kharij.js';import {fahs as ramzOk,load as ramzLoad,save as ramzSave} from './tafiil.js';import {qira,decode,mix} from './sawt.js';import {all,put,del} from './mahfuz.js';
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const VOICES=[[7,'رجل، للإشهار'],[5,'رجل، عميق'],[1,'رجل، هادئ'],[3,'رجل، للأخبار'],[6,'امرأة، للإشهار'],[4,'امرأة، للقصص'],[0,'امرأة، هادئة'],[2,'امرأة، للأخبار']],FMT={t:['طولي، للريلز وتيك توك',1080,1920],m:['مربع، للمنشور',1080,1080]};
 const say=s=>$('st').textContent=s;let p,M,I={},buf=null,bufKey='',imgN=0,busy=false,stop;
@@ -53,7 +53,8 @@ async function record(sl){if(rec){rec.r.stop();return}halt();try{const s=await n
 async function gen(){const L=miss();if(!L.length)return true;busy=true;lab();halt();try{for(let i=0;i<L.length;i++){const s=L[i],k=vk(s.say,'');if(/[\u0621-\u064A\d]/.test(s.say)){if(!V.get(k))V.set(k,await qira(s.say,+p.voice,+p.speed,say))}else{say('الجملة «'+s.say.slice(0,30)+'» ليست بالعربية، فلن يقرأها الصوت.')}say('نجهّز الصوت: '+(i+1)+' من '+L.length);await new Promise(r=>setTimeout(r,20))}say('الصوت جاهز.');return true}catch(e){console.error(e);say(e.message=='net'||e instanceof TypeError?'لم ينزل محرك الصوت. تأكد من الإنترنت وجرّب.':'لم يُقرأ النص. قصّر الجملة وجرّب.');return false}finally{busy=false;upd()}}
 $('gen').onclick=async()=>{if(await gen()){t=0;paint()}};
 let dl=null;const art=window.claude;art?.use?.('downloads').then(d=>dl=d).catch(()=>{});
-$('save').onclick=async()=>{if(busy)return;halt();if(!p.items.length)return say('أضف صورة أولًا.');if(!window.VideoEncoder)return say('هذا المتصفح لا يصنع الفيديو. افتح الأداة في متصفح Chrome محدّث.');
+const khr=shareet();if(khr)document.querySelector('header').append(khr);
+$('save').onclick=async()=>{if(busy)return;halt();if(khr&&dakhil()){say('هذه النافذة لا تحفظ الفيديو. استعمل الزر في أعلى الصفحة.');khr.scrollIntoView({block:'center'});return}if(!p.items.length)return say('أضف صورة أولًا.');if(!window.VideoEncoder)return say('هذا المتصفح لا يصنع الفيديو. افتح الأداة في متصفح Chrome محدّث.');
  if(p.vmode=='qira'&&!await gen())return;if(p.vmode=='mic'&&miss().length)return say('بقيت جمل بلا تسجيل: '+miss().map(NM).join('، ')+'.');
  busy=true;stop=new AbortController;$('save').hidden=true;$('pr').hidden=false;$('f').inert=true;try{const{tasdir}=await import('./tasdir.js'),[W,H]=WH();const r=await tasdir({p,M,W,H,imgs:I,audio:await audio(),sig:stop.signal,onp:k=>{$('pb').value=k;say('نصنع الفيديو: '+Math.round(k*100)+'%. اترك الصفحة مفتوحة.')}});
   const nm='ishhari-'+new Date().toLocaleDateString('en-CA')+'.mp4',mb=(r.blob.size/1048576).toFixed(1);window.__out=r;const extra=r.vc!='avc'||r.ac!='aac'?' صيغته '+r.vc+'/'+r.ac+'، وقد لا تقبلها بعض التطبيقات. لصيغة مقبولة في كل مكان استعمل Chrome.':'';
